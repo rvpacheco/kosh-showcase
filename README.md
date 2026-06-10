@@ -23,6 +23,15 @@ The domain helped. Jewelry has enough technical vocabulary (setting, carats, pav
 
 Next.js 13 frontend, OpenAI Threads API for the conversation, DALL-E 3 for the images. The honest version: during the prototype phase the OpenAI calls ran straight from the browser. There's an Express server file in the repo that was supposed to be the backend and never got wired in. It just sits there. The user talks to an assistant (we called it SONA) through guided steps: gold type, stone, cut, inspiration. The accumulated thread becomes the prompt.
 
+```mermaid
+flowchart LR
+    A[User] --> B[Guided steps:<br>gold, stone, cut, inspiration]
+    B --> C[Assistant thread<br>OpenAI Threads API]
+    C -->|more steps left| B
+    C -->|design complete| D[DALL-E 3<br>draws the ring]
+    D --> E[WhatsApp<br>quote with image]
+```
+
 Three things that defined the project:
 
 ### 1. Waiting for the assistant
