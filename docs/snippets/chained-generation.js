@@ -1,12 +1,14 @@
 // chained-generation.js
-// How one generated image informs the next iteration. DALL-E can't see the
-// previous image, so the textual description is the source of truth: the
-// description that produced image one gets amended with the user's refinement
-// ("thinner band", "add a blue stone") and becomes the prompt for image two.
-
-// Placeholder. The real code from the Kosh repo lands here, anonymized.
-
-// What it will show:
-// - the previous result's description passed as context to the next prompt
-// - how the refinement message mutates the description instead of replacing it
-// - the handoff between the conversation thread and the image call
+// This file is honest: chained generation never got built.
+//
+// The plan was that one image informs the next. DALL-E can't see images, so
+// the textual description that produced image one would get amended with the
+// user's refinement ("thinner band", "add a blue stone") and become the
+// prompt for image two. The thread already holds the description, so the
+// pieces were there. The code wasn't.
+//
+// What shipped instead: the flow ends at the first image. The input hides,
+// two buttons appear (restart / contact us), and restart is literally
+// window.location.reload(). Thread gone, design gone, start over.
+//
+// If the project comes back, this is the first thing to build.

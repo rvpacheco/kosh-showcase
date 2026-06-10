@@ -1,11 +1,19 @@
 // context-helper.js
-// Manages the thread lifecycle: one thread per design session, keep the id,
-// append messages, read back the last assistant response.
+// Real code from the Kosh repo: the thread IS the context. Read back the
+// latest assistant message and count responses; the counter drives the flow.
 
-// Placeholder. The real code from the Kosh repo lands here, anonymized.
+/* ---------- 5. Último mensaje del assistant ---------- */
+const list = await openai.beta.threads.messages.list(localThreadId);
+const last = list.data.find((m) => m.role === "assistant");
+if (!last) return;
 
-// What it will show:
-// - thread id stored in session state and reused across turns
-// - messages.list to fetch the latest assistant message
-// - where context growth becomes a cost problem (and where a summarization
-//   step should exist but doesn't)
+const assistantContent =
+  last.content[0]?.text?.value ?? last.content ?? "";
+
+/* ---------- 6. Contador de respuestas ---------- */
+const newCount = assistantResponses + 1;
+setAssistantResponses(newCount);
+
+// The thread id lives in React state and gets reused every turn, so the
+// assistant remembers the whole session without resending anything.
+// Nothing trims the thread. It grows until the session dies.
