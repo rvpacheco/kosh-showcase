@@ -6,16 +6,18 @@ Demo offline for now. The repo is private; this showcase exists so the project h
 
 ## Why this exists
 
-No client was waiting for this. Kosh started as a technical exploration: I wanted to understand how the OpenAI Threads API actually worked. How you keep context between messages without resending everything. How you chain image generation so one result feeds the next. How you build something that feels like a conversation instead of a form with extra steps.
+Kosh started as a real site for a friend's jewelry business. Store, catalog, custom designs. The store part died for the most boring reason possible: he never took photos of the products. No photos, no catalog, no launch.
 
-Jewelry was the domain because it has enough technical vocabulary to make the conversation non-trivial. Setting, carats, pavé, band width, stone cut. If the assistant can hold all of that across ten turns and produce a coherent image at the end, the experiment worked. If the domain had been "pick a t-shirt color" there would have been nothing to learn.
+I finished the AI designer anyway, because by then I wanted to know how the OpenAI Threads API actually worked. How you keep context between messages without resending everything. How you build something that feels like a conversation instead of a form with extra steps. The project was dead as a business and still worth every hour as a classroom.
+
+The domain helped. Jewelry has enough technical vocabulary (setting, carats, pavé, band width, stone cut) that the conversation isn't trivial. If the assistant can hold all of that across a session and produce a coherent image at the end, the experiment worked.
 
 ## What it does
 
-- Conversation with an assistant to understand the design: materials, style, occasion
+- Guided conversation with an assistant (we called it SONA): gold type, stone, cut, inspiration
 - Image generation with DALL-E 3 based on the accumulated context
 - Thread management to keep context between turns
-- Iteration and chained generation ("make the band thinner", one image informing the next) were the plan. They never shipped. More on that below.
+- The finished design goes to WhatsApp for a quote, image included
 
 ## How it works
 
@@ -35,9 +37,11 @@ The whole point of threads is that OpenAI stores the conversation for you. You c
 
 ### 3. From conversation to image
 
+The flow is guided on purpose. Free chat sounds nice until a user types something sideways in step two and the whole design derails. So the user picks from options (gold type, stone, cut) and only writes freely at the inspiration step. The assistant can't get lost because the user can't get lost.
+
 When the design has enough detail, the assistant's own summary of the conversation becomes the DALL-E prompt. The model that understood "art deco but subtle" writes a better prompt than any template I could build by hand. The generation call is in [docs/snippets/image-generation.js](./docs/snippets/image-generation.js).
 
-Iteration was supposed to come next: the description that produced image one gets amended with "thinner band" and becomes the prompt for image two. DALL-E can't see the previous image, so the textual description would be the source of truth. I never built it. The flow that shipped ends at the first image: the input disappears and the restart button is literally `window.location.reload()`. The plan, and what exists instead, is documented in [docs/snippets/chained-generation.js](./docs/snippets/chained-generation.js).
+One conversation, one image. That was the design, not a missing feature: the assistant gathers the data, generates the ring the client described, and the result goes straight to WhatsApp for a quote. It looks a bit dated now, today I'd build it with fewer moving parts, but at the time the Assistants API was the newest thing OpenAI had and this was the way to use it.
 
 All keys live in env vars (`process.env.TU_API_KEY` style). Nothing in this repo is live.
 
