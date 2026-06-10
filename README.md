@@ -20,7 +20,7 @@ Jewelry was the domain because it has enough technical vocabulary to make the co
 
 ## How it works
 
-React frontend, Express backend, OpenAI Threads API for the conversation, DALL-E 3 for the images. The user talks to an assistant (we called it SONA) through guided steps: gold type, stone, cut, inspiration. The accumulated thread becomes the prompt.
+Next.js 13 frontend, OpenAI Threads API for the conversation, DALL-E 3 for the images. The honest version: during the prototype phase the OpenAI calls ran straight from the browser. There's an Express server file in the repo that was supposed to be the backend and never got wired in. It just sits there. The user talks to an assistant (we called it SONA) through guided steps: gold type, stone, cut, inspiration. The accumulated thread becomes the prompt.
 
 Two problems that defined the project:
 
@@ -52,7 +52,7 @@ The UI locks up while generating. The await chain blocks the input, the user sta
 
 The thread context grows without limit. Long design sessions get more expensive per turn and there's no summarization step, no trimming, nothing. Eventually a thread is carrying ten turns of "hmm what about rose gold" that no longer matter.
 
-The OpenAI calls ran from the browser during the prototype phase, API key included in the bundle. It was the fastest way to test the flow and it's indefensible for anything public. The fix is boring and known: every OpenAI call goes through the backend, the key never leaves the server.
+The OpenAI calls ran from the browser, API key included in the bundle. This was my first project and I didn't know better: the SDK has a flag literally called `dangerouslyAllowBrowser` and I turned it on without asking myself why the word "dangerously" was in there. Today I know the fix is boring and known: every OpenAI call goes through the backend, the key never leaves the server. Back then I was just happy the chat answered.
 
 Some magic numbers survived longer than they should have. The image fires on the fifth assistant response. Why five? Because four steps plus a greeting. The flow is hardcoded to that shape and adding a step means touching everything.
 
