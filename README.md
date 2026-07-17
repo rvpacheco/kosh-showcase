@@ -1,14 +1,16 @@
 # Kosh
 
-Kosh - AI jewelry designer. Someone describes a ring, bracelet, or earrings. DALL-E 3 draws it.
+Kosh is a jewelry e-commerce I built end to end: a storefront plus a custom admin panel, currently being relaunched. This showcase documents one piece in depth, the AI jewelry designer, because that's the part with code worth sharing. Someone describes a ring, bracelet, or earrings, and DALL-E 3 draws it. The store and admin code live in private repos.
 
-Demo offline for now. The repo is private; this showcase exists so the project has documentation.
+## The bigger project
 
-## Why this exists
+Beyond the AI designer, Kosh is a full store. A custom admin panel handles products, categories, prices, per-category sizing, orders, and editable collection covers. Product images upload to AWS S3 through a dedicated endpoint. The checkout runs on MercadoPago and PSE in Colombian pesos, with document type, shipping address, and order records. Built with Next.js, MongoDB, Mongoose and NextAuth, deployed on Vercel. That code is private, but it's the production side of the same project, now being relaunched with the client loading the catalog.
 
-Kosh started as a real site for a friend's jewelry business. Store, catalog, custom designs. The store part died for the most boring reason possible: he never took photos of the products. No photos, no catalog, no launch.
+## Why the AI designer exists
 
-I finished the AI designer anyway, because by then I wanted to know how the OpenAI Threads API actually worked. How you keep context between messages without resending everything. How you build something that feels like a conversation instead of a form with extra steps. The project was dead as a business and still worth every hour as a classroom.
+Kosh started as a real site for a friend's jewelry business: store, catalog, custom designs. The launch stalled for the most boring reason possible, the client never took photos of the products, so the storefront sat waiting. It's back on now.
+
+I built the AI designer during that gap, because I wanted to know how the OpenAI Threads API actually worked. How you keep context between messages without resending everything. How you build something that feels like a conversation instead of a form with extra steps.
 
 The domain helped. Jewelry has enough technical vocabulary (setting, carats, pavé, band width, stone cut) that the conversation isn't trivial. If the assistant can hold all of that across a session and produce a coherent image at the end, the experiment worked.
 
